@@ -80,6 +80,11 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
+## Mypy and Pydantic
+
+`pyproject.toml` keeps a commented `pydantic.mypy` plugin entry in `[tool.mypy]` because Pydantic is commonly used.
+Uncomment it when you add `pydantic` to your dependencies.
+
 ## Using This As a Template
 
 After creating a new project from this repository, update:
