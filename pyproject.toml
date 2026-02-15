@@ -1,0 +1,41 @@
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "python-uv-boilerplate"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "ruff>=0.15.1",
+    "pylint>=4.0.4",
+    "pre-commit>=4.5.1",
+    "pydoclint>=0.8.3",
+    "python-dotenv>=1.2.1",
+]
+
+[tool.uv.build-backend]
+namespace = true
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+strict = true
+disallow_untyped_globals = true
+disallow_any_explicit = true
+disallow_any_expr = true
+
+[tool.ruff.lint]
+select = ["E", "F", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
